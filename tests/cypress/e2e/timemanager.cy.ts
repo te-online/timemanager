@@ -962,11 +962,6 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			cy.request({
 				method: "POST",
 				url: "/index.php/apps/timemanager/api/updateObjects",
-				auth: {
-					user: user,
-					pass:
-						user === Cypress.env("NEXTCLOUD_ADMIN_USER") ? Cypress.env("NEXTCLOUD_ADMIN_PASSWORD") : `${user}-password`,
-				},
 				body: {
 					data: {
 						clients: {
