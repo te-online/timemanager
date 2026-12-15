@@ -1074,8 +1074,6 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 	});
 
 	it.only("cannot perform blind SQL injection via tasks parameter", () => {
-		const testuser = testusers[1];
-
 		// Check if we have a row in the underlying SQL (i.e. some data),
 		// otherwise this extraction method does not work
 		cy.request({
@@ -1110,7 +1108,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			},
 			failOnStatusCode: false,
 		}).then((response) => {
-			expect(response.isOkStatusCode).to.be.false;
+			expect(response.isOkStatusCode, "2xx status code").to.be.false;
 			expect(response.status).to.be.equal(500);
 			expect(response.body).to.contain("<!DOCTYPE html>");
 			expect(response.body).to.contain("Internal Server Error");
@@ -1129,7 +1127,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			},
 			failOnStatusCode: false,
 		}).then((response) => {
-			expect(response.isOkStatusCode).to.be.false;
+			expect(response.isOkStatusCode, "2xx status code").to.be.false;
 			expect(response.status).to.be.equal(500);
 			expect(response.body).to.contain("<!DOCTYPE html>");
 			expect(response.body).to.contain("Internal Server Error");
