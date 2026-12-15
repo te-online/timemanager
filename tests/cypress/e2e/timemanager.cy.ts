@@ -1073,7 +1073,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 		}
 	});
 
-	it.only("cannot perform blind SQL injection via tasks parameter", () => {
+	it("cannot perform blind SQL injection via tasks parameter", () => {
 		// Check if we have a row in the underlying SQL (i.e. some data),
 		// otherwise this extraction method does not work
 		cy.request({
