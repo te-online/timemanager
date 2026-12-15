@@ -4,6 +4,7 @@ namespace OCA\TimeManager\Db;
 
 use OCA\TimeManager\Helper\ISODate;
 use OCP\AppFramework\Db\QBMapper;
+use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
 
 /**
@@ -249,8 +250,8 @@ class ObjectMapper extends QBMapper {
 		}
 
 		if (count($filter_tasks) > 0) {
-			$filterTasksList = implode("','", $filter_tasks);
-			$sql->andWhere("`task_uuid` IN ('" . $filterTasksList . "')");
+            $sql->andWhere($sql->expr()->in("`task_uuid`",":filterTasks"));
+            $sql->setParameter("filterTasks", $filter_tasks, IQueryBuilder::PARAM_STR_ARRAY);
 		}
 
 		$sql->orderBy(\strtolower($orderby), "ASC");
@@ -311,13 +312,13 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$commitList = implode("','", $applicable_commits);
-		$sql->andWhere("current.`commit` IN ( '" . $commitList . "' )");
+		$sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
 		$sql->andWhere("current.`created` = current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
 
 		$sql->setParameters($params);
+        $sql->setParameter("commitList", $applicable_commits, IQueryBuilder::PARAM_STR_ARRAY);
 
 		$objects = array_map(function ($object) {
 			return $object->toArray();
@@ -342,13 +343,13 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$commitList = implode("','", $applicable_commits);
-		$sql->andWhere("current.`commit` IN ( '" . $commitList . "' )");
+        $sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
 		$sql->andWhere("current.`created` != current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
 
 		$sql->setParameters($params);
+        $sql->setParameter("commitList", $applicable_commits, IQueryBuilder::PARAM_STR_ARRAY);
 
 		$objects = array_map(function ($object) {
 			return $object->toArray();
@@ -373,12 +374,12 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$commitList = implode("','", $applicable_commits);
-		$sql->andWhere("current.`commit` IN ( '" . $commitList . "' )");
+		$sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
 		$sql->andWhere("current.`status` = ?");
 		$sql->orderBy("current.changed", "ASC");
 
 		$sql->setParameters($params);
+        $sql->setParameter("commitList", $applicable_commits, IQueryBuilder::PARAM_STR_ARRAY);
 
 		$objects = array_map(function ($object) {
 			return $object->toArray();
