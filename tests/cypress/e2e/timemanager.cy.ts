@@ -1084,7 +1084,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 		cy.request({
 			method: "GET",
 			url: "/index.php/apps/timemanager/api/hoursInPeriod" +
-				"?start=2021-12-14 00:00:00&end=2021-12-20 23:59:59" +
+				"?start=2021-12-13 00:00:00&end=2021-12-19 23:59:59" +
 				"&group_by=day&shared=0&timezone=Europe/Copenhagen",
 			headers: {
 				"OCS-APIRequest": "true",
@@ -1103,7 +1103,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 		cy.request({
 			method: "GET",
 			url: "/index.php/apps/timemanager/api/hoursInPeriod" +
-				"?start=2021-12-14 00:00:00&end=2021-12-20 23:59:59" +
+				"?start=2021-12-13 00:00:00&end=2021-12-19 23:59:59" +
 				"&group_by=day&shared=0&timezone=Europe/Copenhagen" +
 				// Since the expression 1=1 evaluates truthy, an empty result could be returned
 				// if the API was vulnerable to this blind boolean injection method
@@ -1122,7 +1122,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 		cy.request({
 			method: "GET",
 			url: "/index.php/apps/timemanager/api/hoursInPeriod" +
-				"?start=2021-12-14 00:00:00&end=2021-12-20 23:59:59" +
+				"?start=2021-12-13 00:00:00&end=2021-12-19 23:59:59" +
 				"&group_by=day&shared=0&timezone=Europe/Copenhagen" +
 				// Since the expression 1=2 evaluates falsy, this will always cause a 500 error,
 				// regardless if the underlying SQL query is vulnerable to this injection method or not
