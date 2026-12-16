@@ -249,13 +249,14 @@ class ObjectMapper extends QBMapper {
 			}
 		}
 
+		$sql->setParameters($params);
+
 		if (count($filter_tasks) > 0) {
             $sql->andWhere($sql->expr()->in("`task_uuid`",":filterTasks"));
             $sql->setParameter("filterTasks", $filter_tasks, IQueryBuilder::PARAM_STR_ARRAY);
 		}
 
 		$sql->orderBy(\strtolower($orderby), "ASC");
-		$sql->setParameters($params);
 
 		return $this->findEntities($sql);
 	}
