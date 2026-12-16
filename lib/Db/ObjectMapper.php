@@ -252,7 +252,7 @@ class ObjectMapper extends QBMapper {
 		$sql->setParameters($params);
 
 		if (count($filter_tasks) > 0) {
-            $sql->andWhere($sql->expr()->in("`task_uuid`",":filterTasks"));
+            $sql->andWhere("`task_uuid` IN (:filterTasks)");
             $sql->setParameter("filterTasks", $filter_tasks, IQueryBuilder::PARAM_STR_ARRAY);
 		}
 
@@ -313,7 +313,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$sql->andWhere($sql->expr()->in("current.commit",":commitList"));
+        $sql->andWhere("current.`commit` IN (:commitList)");
 		$sql->andWhere("current.`created` = current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
@@ -344,7 +344,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-        $sql->andWhere($sql->expr()->in("current.commit",":commitList"));
+        $sql->andWhere("current.`commit` IN (:commitList)");
 		$sql->andWhere("current.`created` != current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
@@ -375,7 +375,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$sql->andWhere($sql->expr()->in("current.commit",":commitList"));
+		$sql->andWhere("current.`commit` IN (:commitList)");
 		$sql->andWhere("current.`status` = ?");
 		$sql->orderBy("current.changed", "ASC");
 
