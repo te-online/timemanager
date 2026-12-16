@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.28 Beta, 17. December 2026
+
+### Fixed
+
+- Fixed "blind boolean" SQL injection/extraction vulnerability in (authenticated) "hoursInPeriod" API by using parameters for all query variables passed to QueryBuilder (thanks to @patrickTUD for reporting this privately)
+
 ## 0.3.27 Beta, 7. November 2026
 
 ### Fixed
