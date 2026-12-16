@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.28 Beta, 17. December 2026
+## 0.3.28 Beta, 16. December 2026
 
 ### Fixed
 
