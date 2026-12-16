@@ -313,7 +313,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
+		$sql->andWhere($sql->expr()->in("current.commit",":commitList"));
 		$sql->andWhere("current.`created` = current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
@@ -344,7 +344,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-        $sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
+        $sql->andWhere($sql->expr()->in("current.commit",":commitList"));
 		$sql->andWhere("current.`created` != current.`changed`");
 		$sql->andWhere("current.`status` != ?");
 		$sql->orderBy("current.changed", "ASC");
@@ -375,7 +375,7 @@ class ObjectMapper extends QBMapper {
 			$sql->where("current.`user_id` = ?");
 		}
 
-		$sql->andWhere($sql->expr()->in("current.`commit`",":commitList"));
+		$sql->andWhere($sql->expr()->in("current.commit",":commitList"));
 		$sql->andWhere("current.`status` = ?");
 		$sql->orderBy("current.changed", "ASC");
 
