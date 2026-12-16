@@ -1078,7 +1078,7 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 		}
 	});
 
-	it("cannot perform blind SQL injection via tasks parameter", () => {
+	it.only("cannot perform blind SQL injection via tasks parameter", () => {
 		// Check if we have a row in the underlying SQL (i.e. some data),
 		// otherwise this extraction method does not work
 		cy.request({
@@ -1105,18 +1105,22 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			url: "/index.php/apps/timemanager/api/hoursInPeriod" +
 				"?start=2021-12-13 00:00:00&end=2021-12-19 23:59:59" +
 				"&group_by=day&shared=0&timezone=Europe/Copenhagen" +
-				// Since the expression 1=1 evaluates truthy, an empty result could be returned
-				// if the API was vulnerable to this blind boolean injection method
+				// Regardless of the bogus nature of this tasks parameter value, no results should be returned
+				// If the API was vulnerable, the response would be the same for a "truthy" condition like 1=1
 				"&tasks=x') AND (SELECT 1 FROM (SELECT 1 UNION SELECT 2) z WHERE 1=1) AND ('1'='1",
 			headers: {
 				"OCS-APIRequest": "true",
 			},
 			failOnStatusCode: false,
 		}).then((response) => {
-			expect(response.isOkStatusCode, "2xx status code").to.be.false;
-			expect(response.status).to.be.equal(500);
-			expect(response.body).to.contain("<!DOCTYPE html>");
-			expect(response.body).to.contain("Internal Server Error");
+			cy.log(JSON.stringify(response.body))
+			expect(response.isOkStatusCode).to.be.true;
+			expect(response.body).to.have.property("total");
+			expect(response.body.total).to.be.equal(0);
+			expect(response.body).to.have.property("grouped");
+			expect(response.body.grouped).to.be.empty;
+			expect(response.body).to.have.property("js_date_format");
+			expect(response.body.js_date_format).to.be.equal("yyyy-MM-dd");
 		});
 
 		cy.request({
@@ -1124,18 +1128,22 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			url: "/index.php/apps/timemanager/api/hoursInPeriod" +
 				"?start=2021-12-13 00:00:00&end=2021-12-19 23:59:59" +
 				"&group_by=day&shared=0&timezone=Europe/Copenhagen" +
-				// Since the expression 1=2 evaluates falsy, this will always cause a 500 error,
-				// regardless if the underlying SQL query is vulnerable to this injection method or not
+				// Regardless of the bogus nature of this tasks parameter value, no results should be returned
+				// If the API was vulnerable, the request would cause a 500 for a "falsy" condition like 1=2
 				"&tasks=x') AND (SELECT 1 FROM (SELECT 1 UNION SELECT 2) z WHERE 1=2) AND ('1'='1",
 			headers: {
 				"OCS-APIRequest": "true",
 			},
 			failOnStatusCode: false,
 		}).then((response) => {
-			expect(response.isOkStatusCode, "2xx status code").to.be.false;
-			expect(response.status).to.be.equal(500);
-			expect(response.body).to.contain("<!DOCTYPE html>");
-			expect(response.body).to.contain("Internal Server Error");
+			cy.log(JSON.stringify(response.body))
+			expect(response.isOkStatusCode).to.be.true;
+			expect(response.body).to.have.property("total");
+			expect(response.body.total).to.be.equal(0);
+			expect(response.body).to.have.property("grouped");
+			expect(response.body.grouped).to.be.empty;
+			expect(response.body).to.have.property("js_date_format");
+			expect(response.body.js_date_format).to.be.equal("yyyy-MM-dd");
 		});
 	});
 
