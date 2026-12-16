@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.29 Beta, 16. December 2026
+
+### Note
+
+This version is identical to the previous version 0.3.28 Beta. 
+The previous version was packages on macOS without the proper options, causing extra directories in the tar file.
+These cause 0.3.28 to be unable to install. 
+
+### Fixed
+
+- Fixed "blind boolean" SQL injection/extraction vulnerability in (authenticated) "hoursInPeriod" API by using parameters for all query variables passed to QueryBuilder (thanks to @patrickTUD for reporting this privately)
+
 ## 0.3.28 Beta, 16. December 2026
 
 ### Fixed
