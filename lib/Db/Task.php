@@ -42,6 +42,7 @@ class Task extends Entity {
 			"name" => $this->getName(),
 			"project_uuid" => $this->getProjectUuid(),
 			"uuid" => $this->getUuid(),
+            "billable" => $this->getBillable()
 		];
 	}
 

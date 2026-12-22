@@ -152,7 +152,7 @@ class StorageHelper {
 				$project->setCommit(isset($object["commit"]) ? $object["commit"] : null);
 				$project->setUserId($this->userId);
 				$project->setStatus($deleted);
-				$project->setBillable(true);
+				$project->setBillable(isset($object["billable"]) ? $object["billable"] : true);
 				if ($includeId) {
 					$project->setId(isset($object["id"]) ? $object["id"] : null);
 				}
@@ -167,7 +167,7 @@ class StorageHelper {
 				$task->setCommit(isset($object["commit"]) ? $object["commit"] : null);
 				$task->setUserId($this->userId);
 				$task->setStatus($deleted);
-				$task->setBillable(true);
+				$task->setBillable(isset($object["billable"]) ? $object["billable"] : true);
 				if ($includeId) {
 					$task->setId(isset($object["id"]) ? $object["id"] : null);
 				}

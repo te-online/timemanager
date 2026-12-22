@@ -46,6 +46,7 @@ class Project extends Entity {
 			"name" => $this->getName(),
 			"note" => $this->getNote(),
 			"uuid" => $this->getUuid(),
+            "billable" => $this->getBillable()
 		];
 	}
 
