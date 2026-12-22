@@ -54,6 +54,7 @@ class Client extends Entity {
 			"street" => $this->getStreet(),
 			"uuid" => $this->getUuid(),
 			"web" => $this->getWeb(),
+            "billable_default" => (bool) $this->getBillableDefault()
 		];
 	}
 

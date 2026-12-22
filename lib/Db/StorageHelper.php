@@ -135,7 +135,7 @@ class StorageHelper {
 				$client->setCommit(isset($object["commit"]) ? $object["commit"] : null);
 				$client->setUserId($this->userId);
 				$client->setStatus($deleted);
-				$client->setBillableDefault(true);
+				$client->setBillableDefault(isset($object["billable_default"]) ? (bool) $object["billable_default"] : true);
 				if ($includeId) {
 					$client->setId(isset($object["id"]) ? $object["id"] : null);
 				}
