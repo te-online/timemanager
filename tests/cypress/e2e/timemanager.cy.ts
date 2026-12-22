@@ -7,6 +7,7 @@ import {
 	timeEntriesTotalFormatted,
 	sharedTimeEntriesFormatted,
 } from "../fixtures/test-data";
+import { uuid } from "systeminformation";
 const clients = dataset.filter((data) => data.Type === "Client");
 const allProjects = dataset.filter((data) => data.Type === "Project");
 const projects: typeof dataset = [];
@@ -1144,6 +1145,91 @@ describe("TimeManager Sharing and API", { defaultCommandTimeout: 5000 }, () => {
 			expect(response.body.grouped).to.be.empty;
 			expect(response.body).to.have.property("js_date_format");
 			expect(response.body.js_date_format).to.be.equal("yyyy-MM-dd");
+		});
+	});
+
+	it.only("can get API response with billable properties populated", () => {
+		const clientWithNonBillableDefault = {
+			name: "Client without billable stuff",
+			note: "No notes",
+			billable_default: false,
+		};
+
+		// Seed data
+		cy.request({
+			method: "POST",
+			url: "/index.php/apps/timemanager/api/updateObjects",
+			headers: {
+				"OCS-APIRequest": "true",
+			},
+			body: {
+				data: {
+					clients: {
+						created: [
+							clientWithNonBillableDefault,
+						],
+						updated: [],
+						deleted: [],
+					},
+					projects: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+					tasks: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+					times: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+				},
+				lastCommit: "none",
+			},
+		}).then((response) => {
+			expect(response.isOkStatusCode).to.be.true;
+		});
+
+		// Retrieve and check data
+		cy.request({
+			method: "POST",
+			url: "/index.php/apps/timemanager/api/updateObjects",
+			headers: {
+				"OCS-APIRequest": "true",
+			},
+			body: {
+				data: {
+					clients: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+					projects: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+					tasks: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+					times: {
+						created: [],
+						updated: [],
+						deleted: [],
+					},
+				},
+				lastCommit: "none",
+			},
+		}).then((response) => {
+			const clientFromResponse = response.body.data.clients.created.find(client => client.name === "Client without billable stuff");
+			expect(clientWithNonBillableDefault.name).to.equal(clientFromResponse.name);
+			expect(clientWithNonBillableDefault.billable_default).to.equal(clientFromResponse.billable_default);
+			expect(clientFromResponse.billable_default).to.be.false;
 		});
 	});
 
